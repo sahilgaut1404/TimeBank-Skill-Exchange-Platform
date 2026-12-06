@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load static %}{% block content %}
+<header>
+  <div class="wrap">
+    <a class="logo" href="#Explore"><span class="clock"></span>TimeBank</a>
+    <nav>
+      <a href="#Explore">Explore</a><a href="#Teaching">Teaching</a
+      ><a href="#Sessions">My sessions</a><a href="#Wallet">Wallet</a
+      ><a href="#Profile">Profile</a>
+    </nav>
+    <form method="post" action="/logout/">
+      {% csrf_token %}<button class="light">Sign out</button>
+    </form>
+  </div>
+</header>
+<main class="wrap" id="app">Loading your workspace…</main>
+<dialog></dialog>
+<div role="status" hidden></div>
+<script src="{% static 'app.js' %}?v=2"></script>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<main class="auth">
+  <aside><a class="logo" href="/"><span class="clock"></span>TimeBank</a>
+  <h1>Teach a little.<br><em>Learn a lot.</em></h1>
+  <p>Start with 60 minutes. Spend them learning a skill, then earn more by sharing yours.</p></aside>
+  <div class="paper">
+  <h2>{% if request.resolver_match.url_name == 'login' %}Welcome back{% else %}{{ title }}{% endif %}</h2>
+  {% if info %}<p>{{ info }}</p>{% endif %}
+  {% if request.resolver_match.url_name == 'password_reset_done' %}<p>If your email is registered, check your inbox for a reset link.</p>{% endif %}
+  {% if validlink == False %}<p>This link has expired or was already used. Request a new one below.</p>{% endif %}
+  {% if form %}<form method="post">{% csrf_token %}{{ form.as_p }}<button>{% if request.resolver_match.url_name == 'login' %}Sign in{% else %}Continue{% endif %} →</button></form>{% endif %}
+  <div class="links">{% if request.resolver_match.url_name != 'login' %}<a href="/login/">Sign in</a>{% endif %}<a href="/signup/">Create account</a><a href="/password_reset/">Reset password</a></div>
+  </div>
+</main>
+{% endblock %}
